@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Средневековье</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #0c1445, #1a1a2e);
+            color: #f5e6d3;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Main Menu Styles */
+        .main-menu {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(139, 69, 19, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(210, 105, 30, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(139, 69, 19, 0.2) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .castle-container {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .hill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top, #2c1a0a, #5D2906);
+            border-radius: 50% 50% 0 0;
+            z-index: 1;
+        }
+
+        .castle-wall {
+            position: absolute;
+            bottom: 50px;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, #8B4513, #5D2906);
+            border-top: 8px solid #D2691E;
+            z-index: 2;
+        }
+
+        .tower {
+            position: absolute;
+            bottom: 150px;
+            width: 120px;
+            background: linear-gradient(to bottom, #5D2906, #8B4513);
+            border: 6px solid #D2691E;
+            border-bottom: none;
+            z-index: 3;
+        }
+
+        .tower-left {
+            left: 15%;
+            height: 280px;
+        }
+
+        .tower-center {
+            left: 50%;
+            transform: translateX(-50%);
+            height: 380px;
+            width: 180px;
+        }
+
+        .tower-right {
+            right: 15%;
+            height: 280px;
+        }
+
+        .tower-roof {
+            position: absolute;
+            top: -40px;
+            left: -10px;
+            width: calc(100% + 20px);
+            height: 50px;
+            background: linear-gradient(to bottom, #2c1a0a, #5D2906);
+            clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+        }
+
+        .tower-window {
+            position: absolute;
+            width: 30px;
+            height: 45px;
+            background: #FFD700;
+            border: 3px solid #8B4513;
+            border-radius: 5px;
+        }
+
+        .tower-left .tower-window {
+            top: 100px;
+            left: 45px;
+        }
+
+        .tower-center .tower-window {
+            top: 150px;
+            left: 75px;
+            width: 40px;
+            height: 55px;
+        }
+
+        .tower-right .tower-window {
+            top: 100px;
+            left: 45px;
+        }
+
+        .castle-gate {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 250px;
+            background: linear-gradient(to bottom, #5D2906, #3A1B07);
+            border: 12px solid #8B4513;
+            border-bottom: none;
+            z-index: 4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gate-door {
+            width: 180px;
+            height: 230px;
+            background: linear-gradient(45deg, #5D2906, #8B4513);
+            border: 10px solid #D2691E;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gate-door:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #FF8C00;
+        }
+
+        .gate-door.locked {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .gate-door.locked:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .door-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            text-align: center;
+        }
+
+        .title-container {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 5;
+        }
+
+        .main-title {
+            font-size: 72px;
+            font-weight: bold;
+            color: #FF8C00;
+            text-shadow: 
+                3px 3px 0 #8B4513,
+                6px 6px 0 rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: #f5e6d3;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            font-style: italic;
+            min-height: 60px;
+            margin-top: 20px;
+        }
+
+        .menu-buttons {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .menu-btn {
+            background: linear-gradient(to bottom, #8B4513, #5D2906);
+            color: #FFD700;
+            border: 4px solid #D2691E;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            background: linear-gradient(to bottom, #D2691E, #8B4513);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #FF8C00;
+        }
+
+        .account-info {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(139, 69, 19, 0.8);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 2px solid #D2691E;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .account-name {
+            font-size: 18px;
+            color: #FFD700;
+            margin-bottom: 5px;
+        }
+
+        .account-status {
+            font-size: 14px;
+            color: #f5e6d3;
+        }
+
+        .logout-btn {
+            background: linear-gradient(to right, #8B4513, #D2691E);
+            color: #FFD700;
+            border: 1px solid #D2691E;
+            padding: 5px 15px;
+            font-size: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(to right, #D2691E, #8B4513);
+            transform: scale(1.05);
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(to bottom, #2c1a0a, #1a1a2e);
+            padding: 40px;
+            border-radius: 20px;
+            border: 6px solid #D2691E;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-title {
+            font-size: 32px;
+            color: #FF8C00;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #FF8C00;
+            font-size: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #FF8C00;
+            font-weight: bold;
+        }
+
+        .text-input {
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #D2691E;
+            border-radius: 8px;
+            background-color: #f5e6d3;
+            color: #2c1a0a;
+            width: 100%;
+        }
+
+        .textarea-input {
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #D2691E;
+            border-radius: 8px;
+            background-color: #f5e6d3;
+            color: #2c1a0a;
+            width: 100%;
+            min-height: 150px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .submit-btn {
+            background: linear-gradient(to right, #FF8C00, #FFA500);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(to right, #FFA500, #FF8C00);
+            transform: scale(1.05);
+        }
+
+        .switch-btn {
+            background: none;
+            border: none;
+            color: #FF8C00;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        .switch-btn:hover {
+            color: #FFA500;
+        }
+
+        .error-message {
+            color: #ff4444;
+            margin-top: 10px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        .success-message {
+            color: #4CAF50;
+            margin-top: 10px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        /* Settings Menu */
+        .settings-menu {
+            display: none;
+            text-align: left;
+        }
+
+        .setting-group {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(139, 69, 19, 0.2);
+            border-radius: 10px;
+            border: 2px solid #D2691E;
+        }
+
+        .setting-title {
+            font-size: 20px;
+            color: #FF8C00;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .toggle-btn {
+            background: linear-gradient(to right, #8B4513, #D2691E);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+
+        .toggle-btn:hover {
+            background: linear-gradient(to right, #D2691E, #8B4513);
+            transform: scale(1.05);
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(to right, #FF8C00, #FFA500);
+        }
+
+        .code-input-small {
+            padding: 8px;
+            font-size: 16px;
+            border: 2px solid #D2691E;
+            border-radius: 6px;
+            background-color: #f5e6d3;
+            color: #2c1a0a;
+            width: 100%;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .status-message {
+            font-size: 14px;
+            color: #FF8C00;
+            margin-top: 10px;
+            min-height: 20px;
+        }
+
+        /* Stars */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Moon */
+        .moon {
+            position: absolute;
+            top: 10%;
+            right: 10%;
+            width: 80px;
+            height: 80px;
+            background: #f5f5f5;
+            border-radius: 50%;
+            box-shadow: 0 0 40px #f5f5f5;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: none;
+            background-color: #2c1a0a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #8B4513, #D2691E);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FF8C00;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: #f5e6d3;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+            padding: 8px 12px;
+            border-radius: 25px;
+        }
+
+        nav ul li a:hover {
+            color: #FF8C00;
+            background-color: rgba(255, 140, 0, 0.1);
+        }
+
+        .back-btn {
+            background: linear-gradient(to right, #8B4513, #D2691E);
+            color: #FFD700;
+            border: 2px solid #D2691E;
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 20px;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(to right, #D2691E, #8B4513);
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(139, 69, 19, 0.8), rgba(210, 105, 30, 0.9)), url('https://images.unsplash.com/photo-1547981609-4b6bf67b7d12?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero p {
+            font-size: 22px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #f5e6d3;
+        }
+
+        .server-info {
+            background-color: rgba(139, 69, 19, 0.7);
+            padding: 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .server-info h3 {
+            color: #FF8C00;
+            margin-bottom: 10px;
+        }
+
+        .server-code {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #8B4513;
+            padding: 10px 20px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 36px;
+            color: #FF8C00;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: #FF8C00;
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* News Section */
+        .news-container {
+            background: linear-gradient(to bottom right, #8B4513, #A0522D);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 2px solid #D2691E;
+        }
+
+        .news-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #f5e6d3;
+        }
+
+        .news-date {
+            font-size: 14px;
+            color: #FF8C00;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .news-placeholder {
+            text-align: center;
+            color: #aaa;
+            font-style: italic;
+            padding: 40px;
+        }
+
+        /* Fortune Wheel Section */
+        .fortune-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            transition: transform 4s cubic-bezier(0.2, 0.8, 0.3, 1);
+            box-shadow: 0 0 0 8px #D2691E, 0 0 20px rgba(0, 0, 0, 0.5);
+            transform: rotate(0deg);
+            overflow: hidden;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 40px;
+            background-color: #FF8C00;
+            clip-path: polygon(50% 100%, 0 0, 100% 0);
+            z-index: 10;
+        }
+
+        .wheel-label {
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            font-size: 11px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 3px 5px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 2;
+            transform-origin: center;
+            width: 65px;
+            box-sizing: border-box;
+            line-height: 1.1;
+            word-wrap: break-word;
+        }
+
+        .divider {
+            position: absolute;
+            width: 3px;
+            height: 50%;
+            background-color: #000;
+            top: 0;
+            left: 50%;
+            transform-origin: bottom center;
+            z-index: 1;
+        }
+
+        .code-input-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(to bottom right, #8B4513, #A0522D);
+            padding: 25px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .code-input-wheel {
+            padding: 12px 15px;
+            font-size: 18px;
+            border: 2px solid #D2691E;
+            border-radius: 10px;
+            background-color: #f5e6d3;
+            color: #2c1a0a;
+            text-align: center;
+            width: 100%;
+            max-width: 200px;
+        }
+
+        .spin-btn {
+            background: linear-gradient(to right, #FF8C00, #FFA500);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            width: 100%;
+            max-width: 200px;
+        }
+
+        .spin-btn:hover {
+            background: linear-gradient(to right, #FFA500, #FF8C00);
+            transform: scale(1.05);
+        }
+
+        .spin-btn:disabled {
+            background: #8B4513;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-message {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            min-height: 30px;
+            color: #FF8C00;
+        }
+
+        .countdown {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #f5e6d3;
+        }
+
+        /* Privileges Section */
+        .privileges-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .privilege-card {
+            background: linear-gradient(to bottom right, #8B4513, #A0522D);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            border: 2px solid #D2691E;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .privilege-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .privilege-name {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #FF8C00;
+        }
+
+        .privilege-price {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .privilege-features {
+            text-align: left;
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .privilege-features li {
+            margin-bottom: 10px;
+            list-style-type: none;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .privilege-features li:before {
+            content: "•";
+            color: #FF8C00;
+            font-size: 20px;
+            position: absolute;
+            left: 0;
+        }
+
+        .buy-btn {
+            background: linear-gradient(to right, #FF8C00, #FFA500);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(to right, #FFA500, #FF8C00);
+            transform: scale(1.05);
+        }
+
+        /* Services Section */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: linear-gradient(to bottom right, #8B4513, #A0522D);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border: 2px solid #D2691E;
+        }
+
+        .service-name {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #FF8C00;
+        }
+
+        .service-price {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, #8B4513, #D2691E);
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .developers {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .copyright {
+            font-size: 16px;
+            color: #f5e6d3;
+        }
+
+        /* New Styles for User Management */
+        .users-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            border: 2px solid #D2691E;
+            border-radius: 10px;
+            padding: 10px;
+            background: rgba(139, 69, 19, 0.3);
+        }
+
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: rgba(210, 105, 30, 0.2);
+            border-radius: 8px;
+            border: 1px solid #D2691E;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: #FF8C00;
+        }
+
+        .user-status {
+            font-size: 12px;
+            color: #f5e6d3;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .ban-btn {
+            background: #ff4444;
+            color: white;
+        }
+
+        .unban-btn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .special-btn {
+            background: #FF8C00;
+            color: white;
+        }
+
+        .wheel-history {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(139, 69, 19, 0.2);
+            border-radius: 8px;
+            border: 1px solid #D2691E;
+        }
+
+        .history-item {
+            padding: 5px;
+            margin-bottom: 5px;
+            background: rgba(210, 105, 30, 0.1);
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .current-code-display {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FF8C00;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(139, 69, 19, 0.3);
+            border-radius: 8px;
+            border: 1px solid #D2691E;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .wheel-container {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .wheel-label {
+                font-size: 9px;
+                width: 55px;
+                padding: 2px 4px;
+            }
+
+            .main-title {
+                font-size: 48px;
+            }
+
+            .tower-left, .tower-right {
+                height: 220px;
+                width: 80px;
+            }
+
+            .tower-center {
+                height: 320px;
+                width: 140px;
+            }
+
+            .castle-gate {
+                width: 180px;
+                height: 200px;
+            }
+
+            .gate-door {
+                width: 140px;
+                height: 180px;
+            }
+
+            .menu-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .account-info {
+                top: 10px;
+                right: 10px;
+                padding: 10px 15px;
+            }
+
+            .user-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .user-actions {
+                margin-top: 8px;
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Menu -->
+    <div class="main-menu" id="mainMenu">
+        <div class="stars" id="stars"></div>
+        <div class="moon"></div>
+        
+        <div class="title-container">
+            <h1 class="main-title">Средневековье</h1>
+            <div class="subtitle" id="mainSubtitle">Легенды оживают под покровом ночи</div>
+        </div>
+
+        <!-- Account Info -->
+        <div class="account-info" id="accountInfo" style="display: none;">
+            <div class="account-name" id="currentAccountName">Гость</div>
+            <div class="account-status" id="currentAccountStatus">Не авторизован</div>
+            <button class="logout-btn" id="logoutBtn">Выйти</button>
+        </div>
+
+        <div class="castle-container">
+            <div class="hill"></div>
+            <div class="castle-wall"></div>
+            
+            <div class="tower tower-left">
+                <div class="tower-roof"></div>
+                <div class="tower-window"></div>
+            </div>
+            
+            <div class="tower tower-center">
+                <div class="tower-roof"></div>
+                <div class="tower-window"></div>
+            </div>
+            
+            <div class="tower tower-right">
+                <div class="tower-roof"></div>
+                <div class="tower-window"></div>
+            </div>
+            
+            <div class="castle-gate">
+                <div class="gate-door" id="startButton">
+                    <div class="door-text">НАЧАТЬ</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-buttons">
+            <button class="menu-btn" id="accountButton">Аккаунт</button>
+            <button class="menu-btn" id="settingsButton">Настройки</button>
+        </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div class="modal" id="accountModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeAccount">&times;</button>
+            
+            <!-- Login Screen -->
+            <div id="loginScreen">
+                <h2 class="modal-title">Вход в аккаунт</h2>
+                <div class="input-group">
+                    <label class="input-label">Логин:</label>
+                    <input type="text" class="text-input" id="loginUsername" placeholder="Введите логин">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Пароль:</label>
+                    <input type="password" class="text-input" id="loginPassword" placeholder="Введите пароль">
+                </div>
+                <button class="submit-btn" id="loginBtn">ВОЙТИ</button>
+                <div class="error-message" id="loginError"></div>
+                <button class="switch-btn" id="showRegister">Создать новый аккаунт</button>
+            </div>
+
+            <!-- Register Screen -->
+            <div id="registerScreen" style="display: none;">
+                <h2 class="modal-title">Создание аккаунта</h2>
+                <div class="input-group">
+                    <label class="input-label">Логин:</label>
+                    <input type="text" class="text-input" id="registerUsername" placeholder="Придумайте логин">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Пароль:</label>
+                    <input type="password" class="text-input" id="registerPassword" placeholder="Придумайте пароль">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Повторите пароль:</label>
+                    <input type="password" class="text-input" id="registerPasswordConfirm" placeholder="Повторите пароль">
+                </div>
+                <button class="submit-btn" id="registerBtn">СОЗДАТЬ АККАУНТ</button>
+                <div class="error-message" id="registerError"></div>
+                <div class="success-message" id="registerSuccess"></div>
+                <button class="switch-btn" id="showLogin">Уже есть аккаунт</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeSettings">&times;</button>
+            
+            <!-- Code Input Screen -->
+            <div id="codeInputScreen">
+                <h2 class="modal-title">Введите код доступа</h2>
+                <input type="password" class="text-input" id="adminCode" placeholder="XXXXXX">
+                <button class="submit-btn" id="submitCode">ПОДТВЕРДИТЬ</button>
+                <div class="error-message" id="codeError"></div>
+            </div>
+
+            <!-- Settings Menu -->
+            <div class="settings-menu" id="settingsMenu">
+                <h2 class="modal-title">Настройки</h2>
+                
+                <div class="setting-group">
+                    <h3 class="setting-title">Блокировка кнопки "Начать"</h3>
+                    <button class="toggle-btn" id="lockBtn">Заблокировать</button>
+                    <button class="toggle-btn" id="unlockBtn">Разблокировать</button>
+                    <div class="status-message" id="lockStatus"></div>
+                </div>
+
+                <div class="setting-group">
+                    <h3 class="setting-title">Текст под названием</h3>
+                    <input type="text" class="text-input" id="subtitleText" placeholder="Введите текст...">
+                    <button class="submit-btn" id="saveSubtitle">Сохранить текст</button>
+                    <div class="status-message" id="subtitleStatus"></div>
+                </div>
+
+                <div class="setting-group">
+                    <h3 class="setting-title">Коды для колеса фортуны (10 шт.)</h3>
+                    <div class="current-code-display">
+                        Текущий код: <span id="currentWheelCode">3645</span>
+                    </div>
+                    <div id="wheelCodesContainer">
+                        <!-- Codes will be generated here -->
+                    </div>
+                    <button class="submit-btn" id="saveWheelCodes">Сохранить коды</button>
+                    <div class="status-message" id="codesStatus"></div>
+                </div>
+
+                <div class="setting-group">
+                    <h3 class="setting-title">Редактирование новостей</h3>
+                    <textarea class="textarea-input" id="newsContent" placeholder="Введите текст новостей..."></textarea>
+                    <button class="submit-btn" id="saveNews">Сохранить новости</button>
+                    <div class="status-message" id="newsStatus"></div>
+                </div>
+
+                <!-- New User Management Section -->
+                <div class="setting-group">
+                    <h3 class="setting-title">Управление пользователями</h3>
+                    <div class="users-list" id="usersList">
+                        <!-- Users will be loaded here -->
+                    </div>
+                    <div class="status-message" id="usersStatus"></div>
+                </div>
+
+                <!-- Wheel History Section -->
+                <div class="setting-group">
+                    <h3 class="setting-title">История колеса фортуны</h3>
+                    <div class="wheel-history" id="wheelHistory">
+                        <!-- Wheel history will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">Средневековье</div>
+                    <nav>
+                        <ul>
+                            <li><a href="#news">Новости</a></li>
+                            <li><a href="#fortune">Колесо Фортуны</a></li>
+                            <li><a href="#privileges">Донаты</a></li>
+                            <li><a href="#services">Услуги</a></li>
+                        </ul>
+                    </nav>
+                    <button class="back-btn" id="backToMain">В главное меню</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Добро пожаловать в мир Средневековья</h1>
+                <p>Окунитесь в атмосферу рыцарей, замков и легендарных битв на нашем сервере</p>
+                <div class="server-info">
+                    <h3>Код для входа на сервер:</h3>
+                    <div class="server-code">N8U4LT51</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section id="news">
+            <div class="container">
+                <h2 class="section-title">Новости</h2>
+                <div class="news-container">
+                    <div class="news-date" id="newsDate"></div>
+                    <div class="news-content" id="newsContentDisplay">
+                        <!-- News content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fortune Wheel Section -->
+        <section id="fortune">
+            <div class="container">
+                <h2 class="section-title">Колесо Фортуны</h2>
+                <div class="fortune-container">
+                    <div class="wheel-container">
+                        <div class="wheel-pointer"></div>
+                        <div class="wheel" id="fortuneWheel">
+                            <!-- Wheel sections and dividers will be generated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="code-input-container">
+                        <h3>Введите код для прокрутки:</h3>
+                        <input type="text" class="code-input-wheel" id="codeInput" maxlength="4" placeholder="XXXX">
+                        <button class="spin-btn" id="spinBtn" disabled>Крутить колесо</button>
+                        <div class="result-message" id="resultMessage"></div>
+                        <div class="countdown" id="countdown"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privileges Section -->
+        <section id="privileges">
+            <div class="container">
+                <h2 class="section-title">Донаты</h2>
+                <div class="privileges-container">
+                    <div class="privilege-card">
+                        <h3 class="privilege-name">Маг 🔮</h3>
+                        <div class="privilege-price">10₽ или 100 золота</div>
+                        <ul class="privilege-features">
+                            <li>Fast</li>
+                            <li>Кит маг (откат 2 дня)</li>
+                            <li>Метка в чате [маг 🔮]</li>
+                        </ul>
+                        <button class="buy-btn">Купить</button>
+                    </div>
+                    <div class="privilege-card">
+                        <h3 class="privilege-name">Драгон</h3>
+                        <div class="privilege-price">50₽ или 1 рубин</div>
+                        <ul class="privilege-features">
+                            <li>Fast</li>
+                            <li>Fly</li>
+                            <li>Кит Драгон (откат 2 дня)</li>
+                            <li>Метка в чате [драгон]</li>
+                            <li>+ кит плюс</li>
+                        </ul>
+                        <button class="buy-btn">Купить</button>
+                    </div>
+                    <div class="privilege-card">
+                        <h3 class="privilege-name">Helper</h3>
+                        <div class="privilege-price">100₽ или 2 рубина</div>
+                        <ul class="privilege-features">
+                            <li>Fast</li>
+                            <li>Fly</li>
+                            <li>Mute</li>
+                            <li>Метка в чате [Helper]</li>
+                            <li>Любой предыдущий кит + кит супер про</li>
+                        </ul>
+                        <button class="buy-btn">Купить</button>
+                    </div>
+                    <div class="privilege-card">
+                        <h3 class="privilege-name">Модератор</h3>
+                        <div class="privilege-price">150₽ или 3 рубина</div>
+                        <ul class="privilege-features">
+                            <li>Fast</li>
+                            <li>Fly</li>
+                            <li>Mute</li>
+                            <li>Creative</li>
+                            <li>Любая метка</li>
+                        </ul>
+                        <button class="buy-btn">Купить</button>
+                    </div>
+                    <div class="privilege-card">
+                        <h3 class="privilege-name">Админ</h3>
+                        <div class="privilege-price">200₽ или 10 рубинов</div>
+                        <ul class="privilege-features">
+                            <li>Все привилегии админа</li>
+                            <li>Креатив</li>
+                        </ul>
+                        <button class="buy-btn">Купить</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title">Услуги</h2>
+                <div class="services-container">
+                    <div class="service-card">
+                        <h3 class="service-name">Разбан</h3>
+                        <div class="service-price">200 руб.</div>
+                        <button class="buy-btn">Купить</button>
+                    </div>
+                    <div class="service-card">
+                        <h3 class="service-name">Размут</h3>
+                        <div class="service-price">150 руб.</div>
+                        <button class="buy-btn">Купить</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="developers">Разработчики сервера: DUSTY и Dimon</div>
+                <div class="copyright">© 2023 Средневековье. Все права защищены.</div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Data Storage
+        const APP_DATA_KEY = 'medieval_site_data';
+        
+        // Default data structure
+        const defaultData = {
+            settings: {
+                startButtonLocked: false,
+                subtitleText: 'Легенды оживают под покровом ночи',
+                wheelCodes: ['3645', '9000', '1297', '5252', '1111', '2222', '3333', '4444', '5555', '6666'],
+                newsContent: 'Добро пожаловать на наш сервер! Здесь вы найдете увлекательные приключения, интересные события и дружное сообщество. Следите за обновлениями в этом разделе!',
+                newsLastUpdate: new Date().toLocaleDateString('ru-RU')
+            },
+            accounts: [],
+            currentUser: null,
+            wheelHistory: [],
+            userStatus: {},
+            currentWheelCodeIndex: 0
+        };
+
+        // Load data from localStorage
+        function loadData() {
+            const savedData = localStorage.getItem(APP_DATA_KEY);
+            if (savedData) {
+                return JSON.parse(savedData);
+            }
+            return {...defaultData};
+        }
+
+        // Save data to localStorage
+        function saveData(data) {
+            localStorage.setItem(APP_DATA_KEY, JSON.stringify(data));
+        }
+
+        // Initialize data
+        let appData = loadData();
+
+        // Create stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // DOM Elements for Main Menu
+        const mainMenu = document.getElementById('mainMenu');
+        const mainContent = document.getElementById('mainContent');
+        const startButton = document.getElementById('startButton');
+        const accountButton = document.getElementById('accountButton');
+        const settingsButton = document.getElementById('settingsButton');
+        const accountInfo = document.getElementById('accountInfo');
+        const currentAccountName = document.getElementById('currentAccountName');
+        const currentAccountStatus = document.getElementById('currentAccountStatus');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // Account Modal Elements
+        const accountModal = document.getElementById('accountModal');
+        const closeAccount = document.getElementById('closeAccount');
+        const loginScreen = document.getElementById('loginScreen');
+        const registerScreen = document.getElementById('registerScreen');
+        const showRegister = document.getElementById('showRegister');
+        const showLogin = document.getElementById('showLogin');
+        const loginUsername = document.getElementById('loginUsername');
+        const loginPassword = document.getElementById('loginPassword');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginError = document.getElementById('loginError');
+        const registerUsername = document.getElementById('registerUsername');
+        const registerPassword = document.getElementById('registerPassword');
+        const registerPasswordConfirm = document.getElementById('registerPasswordConfirm');
+        const registerBtn = document.getElementById('registerBtn');
+        const registerError = document.getElementById('registerError');
+        const registerSuccess = document.getElementById('registerSuccess');
+
+        // Settings Modal Elements
+        const settingsModal = document.getElementById('settingsModal');
+        const closeSettings = document.getElementById('closeSettings');
+        const codeInputScreen = document.getElementById('codeInputScreen');
+        const settingsMenu = document.getElementById('settingsMenu');
+        const adminCode = document.getElementById('adminCode');
+        const submitCode = document.getElementById('submitCode');
+        const codeError = document.getElementById('codeError');
+        const lockBtn = document.getElementById('lockBtn');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const lockStatus = document.getElementById('lockStatus');
+        const subtitleText = document.getElementById('subtitleText');
+        const saveSubtitle = document.getElementById('saveSubtitle');
+        const subtitleStatus = document.getElementById('subtitleStatus');
+        const mainSubtitle = document.getElementById('mainSubtitle');
+        const wheelCodesContainer = document.getElementById('wheelCodesContainer');
+        const saveWheelCodes = document.getElementById('saveWheelCodes');
+        const codesStatus = document.getElementById('codesStatus');
+        const newsContent = document.getElementById('newsContent');
+        const saveNews = document.getElementById('saveNews');
+        const newsStatus = document.getElementById('newsStatus');
+        const backToMain = document.getElementById('backToMain');
+        const usersList = document.getElementById('usersList');
+        const usersStatus = document.getElementById('usersStatus');
+        const wheelHistory = document.getElementById('wheelHistory');
+        const currentWheelCode = document.getElementById('currentWheelCode');
+
+        // Fortune Wheel Logic
+        let fortuneCodes = appData.settings.wheelCodes;
+        let currentCodeIndex = appData.currentWheelCodeIndex || 0;
+        let isSpinning = false;
+        let countdownTimer = null;
+
+        const prizes = [
+            { name: "Маг", probability: 70, color: "#FF8C00" },
+            { name: "Драгон", probability: 40, color: "#D2691E" },
+            { name: "Helper", probability: 20, color: "#A0522D" },
+            { name: "Модератор", probability: 10, color: "#CD853F" },
+            { name: "Админ", probability: 1, color: "#8B4513" }
+        ];
+
+        const codeInput = document.getElementById('codeInput');
+        const spinBtn = document.getElementById('spinBtn');
+        const resultMessage = document.getElementById('resultMessage');
+        const fortuneWheel = document.getElementById('fortuneWheel');
+        const countdownElement = document.getElementById('countdown');
+
+        // Check if user is special account
+        function isSpecialAccount() {
+            if (!appData.currentUser) return false;
+            const user = appData.accounts.find(acc => acc.username === appData.currentUser);
+            return user && user.password === '458769';
+        }
+
+        // Update UI from saved data
+        function updateUIFromData() {
+            // Update start button lock state - special accounts can always use it
+            if (appData.settings.startButtonLocked && !isSpecialAccount()) {
+                startButton.classList.add('locked');
+            } else {
+                startButton.classList.remove('locked');
+            }
+
+            // Update subtitle
+            mainSubtitle.textContent = appData.settings.subtitleText;
+            subtitleText.value = appData.settings.subtitleText;
+
+            // Update wheel codes
+            fortuneCodes = appData.settings.wheelCodes;
+            currentCodeIndex = appData.currentWheelCodeIndex || 0;
+            currentWheelCode.textContent = fortuneCodes[currentCodeIndex];
+            initializeWheelCodes();
+
+            // Update news
+            newsContent.value = appData.settings.newsContent;
+            newsContentDisplay.innerHTML = appData.settings.newsContent.replace(/\n/g, '<br>');
+            newsDate.textContent = `Последнее обновление: ${appData.settings.newsLastUpdate}`;
+
+            // Update account info
+            if (appData.currentUser) {
+                const user = appData.accounts.find(acc => acc.username === appData.currentUser);
+                if (user) {
+                    accountInfo.style.display = 'block';
+                    currentAccountName.textContent = user.username;
+                    currentAccountStatus.textContent = isSpecialAccount() ? 'Специальный аккаунт' : 'Обычный аккаунт';
+                    
+                    // Update user status
+                    if (!appData.userStatus[user.username]) {
+                        appData.userStatus[user.username] = {
+                            online: true,
+                            banned: false,
+                            lastSeen: new Date().toISOString()
+                        };
+                    } else {
+                        appData.userStatus[user.username].online = true;
+                        appData.userStatus[user.username].lastSeen = new Date().toISOString();
+                    }
+                    saveData(appData);
+                }
+            } else {
+                accountInfo.style.display = 'none';
+            }
+
+            // Update users list and wheel history in settings
+            updateUsersList();
+            updateWheelHistory();
+        }
+
+        // Update users list in settings
+        function updateUsersList() {
+            usersList.innerHTML = '';
+            
+            appData.accounts.forEach(account => {
+                const status = appData.userStatus[account.username] || {
+                    online: false,
+                    banned: false,
+                    lastSeen: new Date().toISOString()
+                };
+                
+                const userItem = document.createElement('div');
+                userItem.className = 'user-item';
+                
+                userItem.innerHTML = `
+                    <div class="user-info">
+                        <div class="user-name">${account.username}</div>
+                        <div class="user-status">
+                            ${status.online ? '🟢 Онлайн' : '🔴 Оффлайн'} 
+                            ${status.banned ? '❌ Забанен' : '✅ Активен'}
+                            ${!status.online ? ` (был в сети: ${new Date(status.lastSeen).toLocaleString('ru-RU')})` : ''}
+                        </div>
+                    </div>
+                    <div class="user-actions">
+                        ${!isSpecialAccount(account) ? `<button class="action-btn special-btn" onclick="makeSpecial('${account.username}')">Спец. аккаунт</button>` : ''}
+                        ${!status.banned ? 
+                            `<button class="action-btn ban-btn" onclick="banUser('${account.username}')">Забанить</button>` :
+                            `<button class="action-btn unban-btn" onclick="unbanUser('${account.username}')">Разбанить</button>`
+                        }
+                    </div>
+                `;
+                
+                usersList.appendChild(userItem);
+            });
+        }
+
+        // Update wheel history in settings
+        function updateWheelHistory() {
+            wheelHistory.innerHTML = '';
+            
+            if (appData.wheelHistory.length === 0) {
+                wheelHistory.innerHTML = '<div class="history-item">История прокруток пуста</div>';
+                return;
+            }
+            
+            // Show last 20 entries
+            const recentHistory = appData.wheelHistory.slice(-20).reverse();
+            
+            recentHistory.forEach(entry => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                historyItem.innerHTML = `
+                    <strong>${entry.username}</strong> использовал код <strong>${entry.code}</strong> 
+                    и выиграл: <strong style="color: ${entry.prizeColor}">${entry.prize}</strong> 
+                    (${new Date(entry.timestamp).toLocaleString('ru-RU')})
+                `;
+                wheelHistory.appendChild(historyItem);
+            });
+        }
+
+        // User management functions
+        function banUser(username) {
+            if (!appData.userStatus[username]) {
+                appData.userStatus[username] = {};
+            }
+            appData.userStatus[username].banned = true;
+            appData.userStatus[username].online = false;
+            saveData(appData);
+            updateUsersList();
+            usersStatus.textContent = `Пользователь ${username} забанен`;
+            usersStatus.style.color = '#ff4444';
+        }
+
+        function unbanUser(username) {
+            if (appData.userStatus[username]) {
+                appData.userStatus[username].banned = false;
+                saveData(appData);
+                updateUsersList();
+                usersStatus.textContent = `Пользователь ${username} разбанен`;
+                usersStatus.style.color = '#4CAF50';
+            }
+        }
+
+        function makeSpecial(username) {
+            const user = appData.accounts.find(acc => acc.username === username);
+            if (user) {
+                user.password = '458769';
+                saveData(appData);
+                updateUsersList();
+                usersStatus.textContent = `Пользователь ${username} получил специальный аккаунт`;
+                usersStatus.style.color = '#FF8C00';
+            }
+        }
+
+        // Initialize wheel codes inputs
+        function initializeWheelCodes() {
+            wheelCodesContainer.innerHTML = '';
+            for (let i = 0; i < 10; i++) {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'code-input-small';
+                input.maxLength = '4';
+                input.placeholder = `Код ${i + 1}`;
+                input.value = fortuneCodes[i] || '';
+                wheelCodesContainer.appendChild(input);
+            }
+        }
+
+        // Account Functions
+        function registerAccount(username, password) {
+            // Check if user is banned
+            if (appData.userStatus[username] && appData.userStatus[username].banned) {
+                return { success: false, message: 'Этот аккаунт забанен' };
+            }
+
+            // Check if username already exists (except for special password)
+            if (password !== '458769') {
+                const existingUser = appData.accounts.find(acc => acc.username === username);
+                if (existingUser) {
+                    return { success: false, message: 'Этот логин уже занят' };
+                }
+            }
+
+            // Add new account
+            appData.accounts.push({ username, password });
+            
+            // Initialize user status
+            appData.userStatus[username] = {
+                online: true,
+                banned: false,
+                lastSeen: new Date().toISOString()
+            };
+            
+            saveData(appData);
+            return { success: true, message: 'Аккаунт успешно создан' };
+        }
+
+        function loginAccount(username, password) {
+            // Check if user is banned
+            if (appData.userStatus[username] && appData.userStatus[username].banned) {
+                return { success: false, message: 'Этот аккаунт забанен' };
+            }
+
+            const user = appData.accounts.find(acc => acc.username === username && acc.password === password);
+            if (user) {
+                appData.currentUser = username;
+                
+                // Update user status
+                if (!appData.userStatus[username]) {
+                    appData.userStatus[username] = {
+                        online: true,
+                        banned: false,
+                        lastSeen: new Date().toISOString()
+                    };
+                } else {
+                    appData.userStatus[username].online = true;
+                    appData.userStatus[username].lastSeen = new Date().toISOString();
+                }
+                
+                saveData(appData);
+                return { success: true, message: 'Вход выполнен успешно' };
+            }
+            return { success: false, message: 'Неверный логин или пароль' };
+        }
+
+        function logoutAccount() {
+            if (appData.currentUser && appData.userStatus[appData.currentUser]) {
+                appData.userStatus[appData.currentUser].online = false;
+            }
+            appData.currentUser = null;
+            saveData(appData);
+            updateUIFromData();
+        }
+
+        // Start button click
+        startButton.addEventListener('click', () => {
+            if (!startButton.classList.contains('locked') || isSpecialAccount()) {
+                mainMenu.style.display = 'none';
+                mainContent.style.display = 'block';
+            }
+        });
+
+        // Account button click
+        accountButton.addEventListener('click', () => {
+            accountModal.style.display = 'flex';
+            loginScreen.style.display = 'block';
+            registerScreen.style.display = 'none';
+            loginUsername.value = '';
+            loginPassword.value = '';
+            loginError.textContent = '';
+        });
+
+        // Settings button click
+        settingsButton.addEventListener('click', () => {
+            // Check if user is logged in with special account
+            if (appData.currentUser && isSpecialAccount()) {
+                // Special account - direct access to settings
+                settingsModal.style.display = 'flex';
+                codeInputScreen.style.display = 'none';
+                settingsMenu.style.display = 'block';
+                initializeWheelCodes();
+                updateUsersList();
+                updateWheelHistory();
+                return;
+            }
+            
+            // Regular access flow
+            settingsModal.style.display = 'flex';
+            codeInputScreen.style.display = 'block';
+            settingsMenu.style.display = 'none';
+            adminCode.value = '';
+            codeError.textContent = '';
+        });
+
+        // Close modals
+        closeAccount.addEventListener('click', () => {
+            accountModal.style.display = 'none';
+        });
+
+        closeSettings.addEventListener('click', () => {
+            settingsModal.style.display = 'none';
+        });
+
+        // Switch between login and register
+        showRegister.addEventListener('click', () => {
+            loginScreen.style.display = 'none';
+            registerScreen.style.display = 'block';
+            registerError.textContent = '';
+            registerSuccess.textContent = '';
+        });
+
+        showLogin.addEventListener('click', () => {
+            registerScreen.style.display = 'none';
+            loginScreen.style.display = 'block';
+            loginError.textContent = '';
+        });
+
+        // Close modals on outside click
+        [accountModal, settingsModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+        // Login
+        loginBtn.addEventListener('click', () => {
+            const username = loginUsername.value.trim();
+            const password = loginPassword.value.trim();
+
+            if (!username || !password) {
+                loginError.textContent = 'Заполните все поля';
+                return;
+            }
+
+            const result = loginAccount(username, password);
+            if (result.success) {
+                accountModal.style.display = 'none';
+                updateUIFromData();
+            } else {
+                loginError.textContent = result.message;
+            }
+        });
+
+        // Register
+        registerBtn.addEventListener('click', () => {
+            const username = registerUsername.value.trim();
+            const password = registerPassword.value.trim();
+            const passwordConfirm = registerPasswordConfirm.value.trim();
+
+            if (!username || !password || !passwordConfirm) {
+                registerError.textContent = 'Заполните все поля';
+                return;
+            }
+
+            if (password !== passwordConfirm) {
+                registerError.textContent = 'Пароли не совпадают';
+                return;
+            }
+
+            if (username.length < 3) {
+                registerError.textContent = 'Логин должен быть не менее 3 символов';
+                return;
+            }
+
+            const result = registerAccount(username, password);
+            if (result.success) {
+                registerError.textContent = '';
+                registerSuccess.textContent = result.message;
+                registerUsername.value = '';
+                registerPassword.value = '';
+                registerPasswordConfirm.value = '';
+            } else {
+                registerError.textContent = result.message;
+            }
+        });
+
+        // Logout
+        logoutBtn.addEventListener('click', () => {
+            logoutAccount();
+        });
+
+        // Submit settings code
+        submitCode.addEventListener('click', () => {
+            if (adminCode.value === '458769') {
+                codeInputScreen.style.display = 'none';
+                settingsMenu.style.display = 'block';
+                initializeWheelCodes();
+                updateUsersList();
+                updateWheelHistory();
+            } else {
+                codeError.textContent = 'Неверный код! Попробуйте снова.';
+                adminCode.value = '';
+            }
+        });
+
+        // Lock/Unlock buttons
+        lockBtn.addEventListener('click', () => {
+            appData.settings.startButtonLocked = true;
+            saveData(appData);
+            updateUIFromData();
+            lockStatus.textContent = 'Кнопка "Начать" заблокирована';
+            lockStatus.style.color = '#FF8C00';
+        });
+
+        unlockBtn.addEventListener('click', () => {
+            appData.settings.startButtonLocked = false;
+            saveData(appData);
+            updateUIFromData();
+            lockStatus.textContent = 'Кнопка "Начать" разблокирована';
+            lockStatus.style.color = '#4CAF50';
+        });
+
+        // Save subtitle
+        saveSubtitle.addEventListener('click', () => {
+            const text = subtitleText.value.trim();
+            if (text) {
+                appData.settings.subtitleText = text;
+                saveData(appData);
+                updateUIFromData();
+                subtitleStatus.textContent = 'Текст сохранен';
+                subtitleStatus.style.color = '#4CAF50';
+            } else {
+                subtitleStatus.textContent = 'Введите текст';
+                subtitleStatus.style.color = '#FF8C00';
+            }
+        });
+
+        // Save wheel codes
+        saveWheelCodes.addEventListener('click', () => {
+            const inputs = wheelCodesContainer.querySelectorAll('input');
+            const newCodes = [];
+            let allValid = true;
+
+            inputs.forEach((input, index) => {
+                const code = input.value.trim();
+                if (code.length === 4 && /^\d+$/.test(code)) {
+                    newCodes.push(code);
+                } else {
+                    allValid = false;
+                    input.style.borderColor = '#FF0000';
+                }
+            });
+
+            if (allValid && newCodes.length === 10) {
+                appData.settings.wheelCodes = newCodes;
+                appData.currentWheelCodeIndex = 0;
+                saveData(appData);
+                fortuneCodes = newCodes;
+                currentCodeIndex = 0;
+                currentWheelCode.textContent = fortuneCodes[currentCodeIndex];
+                codesStatus.textContent = 'Коды успешно сохранены';
+                codesStatus.style.color = '#4CAF50';
+                
+                // Reset borders
+                inputs.forEach(input => {
+                    input.style.borderColor = '#D2691E';
+                });
+            } else {
+                codesStatus.textContent = 'Все коды должны быть 4-значными числами';
+                codesStatus.style.color = '#FF0000';
+            }
+        });
+
+        // Save news
+        saveNews.addEventListener('click', () => {
+            const content = newsContent.value.trim();
+            if (content) {
+                appData.settings.newsContent = content;
+                appData.settings.newsLastUpdate = new Date().toLocaleDateString('ru-RU');
+                saveData(appData);
+                updateUIFromData();
+                newsStatus.textContent = 'Новости успешно сохранены';
+                newsStatus.style.color = '#4CAF50';
+            } else {
+                newsStatus.textContent = 'Введите текст новостей';
+                newsStatus.style.color = '#FF8C00';
+            }
+        });
+
+        // Back to main menu
+        backToMain.addEventListener('click', () => {
+            mainContent.style.display = 'none';
+            mainMenu.style.display = 'flex';
+        });
+
+        // Fortune Wheel Functions
+        function createWheel() {
+            fortuneWheel.innerHTML = '';
+            
+            const prizeCount = prizes.length;
+            const sectionAngle = 360 / prizeCount;
+            
+            let gradientStops = [];
+            
+            prizes.forEach((prize, index) => {
+                const startAngle = index * sectionAngle;
+                const endAngle = (index + 1) * sectionAngle;
+                const middleAngle = startAngle + sectionAngle / 2;
+                
+                gradientStops.push(`${prize.color} ${startAngle}deg ${endAngle}deg`);
+                
+                const label = document.createElement('div');
+                label.className = 'wheel-label';
+                
+                if (prize.name === "Модератор") {
+                    label.textContent = "Модер";
+                } else {
+                    label.textContent = prize.name;
+                }
+                
+                const radius = 110;
+                const angleRad = (middleAngle - 90) * Math.PI / 180;
+                const x = 200 + radius * Math.cos(angleRad) - 32;
+                const y = 200 + radius * Math.sin(angleRad) - 10;
+                
+                label.style.left = `${x}px`;
+                label.style.top = `${y}px`;
+                label.style.transform = `rotate(${middleAngle}deg)`;
+                
+                fortuneWheel.appendChild(label);
+                
+                if (index < prizeCount - 1) {
+                    const divider = document.createElement('div');
+                    divider.className = 'divider';
+                    divider.style.transform = `rotate(${endAngle}deg)`;
+                    fortuneWheel.appendChild(divider);
+                }
+            });
+            
+            fortuneWheel.style.background = `conic-gradient(${gradientStops.join(', ')})`;
+        }
+
+        function checkCode() {
+            // Check if user is logged in
+            if (!appData.currentUser) {
+                resultMessage.textContent = "Для прокрутки колеса необходимо войти в аккаунт";
+                resultMessage.style.color = "#FF8C00";
+                spinBtn.disabled = true;
+                return;
+            }
+
+            // Check if user is banned
+            if (appData.userStatus[appData.currentUser] && appData.userStatus[appData.currentUser].banned) {
+                resultMessage.textContent = "Ваш аккаунт забанен";
+                resultMessage.style.color = "#ff4444";
+                spinBtn.disabled = true;
+                return;
+            }
+
+            const enteredCode = codeInput.value;
+            
+            if (enteredCode === fortuneCodes[currentCodeIndex]) {
+                spinBtn.disabled = false;
+                resultMessage.textContent = "Код верный! Крутите колесо!";
+                resultMessage.style.color = "#4CAF50";
+            } else {
+                spinBtn.disabled = true;
+                resultMessage.textContent = "Неверный код! Попробуйте снова.";
+                resultMessage.style.color = "#FF8C00";
+            }
+        }
+
+        function spinWheel() {
+            if (isSpinning || !appData.currentUser) return;
+            
+            isSpinning = true;
+            spinBtn.disabled = true;
+            resultMessage.textContent = "";
+            codeInput.disabled = true;
+            
+            const totalProbability = prizes.reduce((sum, prize) => sum + prize.probability, 0);
+            const randomValue = Math.random() * totalProbability;
+            let cumulativeProbability = 0;
+            let selectedPrize = null;
+            
+            for (const prize of prizes) {
+                cumulativeProbability += prize.probability;
+                if (randomValue <= cumulativeProbability) {
+                    selectedPrize = prize;
+                    break;
+                }
+            }
+            
+            const prizeIndex = prizes.findIndex(prize => prize.name === selectedPrize.name);
+            const sectionAngle = 360 / prizes.length;
+            
+            const minAngle = prizeIndex * sectionAngle;
+            const maxAngle = (prizeIndex + 1) * sectionAngle;
+            const selectedAngle = minAngle + Math.random() * (maxAngle - minAngle);
+            
+            const fullRotations = 5;
+            const totalRotation = fullRotations * 360 + (360 - selectedAngle);
+            
+            fortuneWheel.style.transform = `rotate(${totalRotation}deg)`;
+            
+            // Add to wheel history
+            appData.wheelHistory.push({
+                username: appData.currentUser,
+                code: fortuneCodes[currentCodeIndex],
+                prize: selectedPrize.name,
+                prizeColor: selectedPrize.color,
+                timestamp: new Date().toISOString()
+            });
+            
+            // Move to next code
+            currentCodeIndex = (currentCodeIndex + 1) % fortuneCodes.length;
+            appData.currentWheelCodeIndex = currentCodeIndex;
+            
+            setTimeout(() => {
+                codeInput.value = "";
+                spinBtn.disabled = true;
+                resultMessage.textContent = `Поздравляем! Вы выиграли: ${selectedPrize.name}!`;
+                resultMessage.style.color = selectedPrize.color;
+                
+                // Update current code display in settings
+                currentWheelCode.textContent = fortuneCodes[currentCodeIndex];
+                
+                let countdown = 10;
+                countdownElement.textContent = `Следующая попытка через: ${countdown} сек.`;
+                
+                countdownTimer = setInterval(() => {
+                    countdown--;
+                    countdownElement.textContent = `Следующая попытка через: ${countdown} сек.`;
+                    
+                    if (countdown <= 0) {
+                        clearInterval(countdownTimer);
+                        countdownElement.textContent = "";
+                        fortuneWheel.style.transform = 'rotate(0deg)';
+                        codeInput.disabled = false;
+                        isSpinning = false;
+                        saveData(appData);
+                        updateWheelHistory();
+                    }
+                }, 1000);
+                
+            }, 4000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createStars();
+            createWheel();
+            initializeWheelCodes();
+            updateUIFromData();
+            
+            codeInput.addEventListener('input', () => {
+                codeInput.value = codeInput.value.replace(/\D/g, '');
+                checkCode();
+            });
+            
+            spinBtn.addEventListener('click', spinWheel);
+        });
+
+        // Save data before page unload
+        window.addEventListener('beforeunload', () => {
+            // Mark current user as offline
+            if (appData.currentUser && appData.userStatus[appData.currentUser]) {
+                appData.userStatus[appData.currentUser].online = false;
+            }
+            saveData(appData);
+        });
+
+        // Make functions global for onclick handlers
+        window.banUser = banUser;
+        window.unbanUser = unbanUser;
+        window.makeSpecial = makeSpecial;
+    </script>
+</body>
+</html>
