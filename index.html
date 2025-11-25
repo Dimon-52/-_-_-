@@ -276,6 +276,217 @@
             transform: scale(1.05);
         }
 
+        /* Profile Styles */
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #D2691E;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            background: linear-gradient(45deg, #8B4513, #D2691E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFD700;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .avatar-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #D2691E;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 12px 20px;
+            background: linear-gradient(to right, #8B4513, #D2691E);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .file-input-label:hover {
+            background: linear-gradient(to right, #D2691E, #8B4513);
+            transform: scale(1.05);
+        }
+
+        .avatar-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #8B4513, #D2691E);
+            color: #FFD700;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        /* Donation Styles */
+        .donation-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .donation-tab {
+            background: linear-gradient(to right, #8B4513, #D2691E);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .donation-tab:hover {
+            background: linear-gradient(to right, #D2691E, #8B4513);
+            transform: scale(1.05);
+        }
+
+        .donation-tab.active {
+            background: linear-gradient(to right, #FF8C00, #FFA500);
+        }
+
+        .donation-content {
+            display: none;
+        }
+
+        .donation-content.active {
+            display: block;
+        }
+
+        .privilege-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .privilege-option {
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            font-weight: bold;
+        }
+
+        .privilege-option:hover {
+            transform: scale(1.05);
+            border-color: #FFD700;
+        }
+
+        .privilege-option.selected {
+            border-color: #FFD700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .privilege-mag { background: #000000; color: white; }
+        .privilege-dragon { background: #FF8C00; color: white; }
+        .privilege-helper { background: #FFD700; color: #2c1a0a; }
+        .privilege-moder { background: #4CAF50; color: white; }
+        .privilege-admin { background: #ff4444; color: white; }
+
+        .user-donations {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(139, 69, 19, 0.3);
+            border-radius: 10px;
+            border: 2px solid #D2691E;
+        }
+
+        .donation-item {
+            padding: 10px;
+            margin: 8px 0;
+            background: rgba(210, 105, 30, 0.2);
+            border-radius: 8px;
+            border: 1px solid #D2691E;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .donation-name {
+            font-weight: bold;
+            color: #FF8C00;
+        }
+
+        .donation-date {
+            font-size: 12px;
+            color: #f5e6d3;
+        }
+
+        .admin-password-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .admin-password-content {
+            background: linear-gradient(to bottom, #2c1a0a, #1a1a2e);
+            padding: 30px;
+            border-radius: 15px;
+            border: 4px solid #D2691E;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .admin-password-title {
+            font-size: 24px;
+            color: #FF8C00;
+            margin-bottom: 20px;
+        }
+
+        .remove-donation-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .remove-donation-btn:hover {
+            background: #cc0000;
+            transform: scale(1.05);
+        }
+
         /* Modals */
         .modal {
             display: none;
@@ -1106,6 +1317,14 @@
                 width: 100%;
                 justify-content: space-between;
             }
+
+            .donation-tabs {
+                flex-direction: column;
+            }
+
+            .privilege-selector {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -1122,6 +1341,7 @@
 
         <!-- Account Info -->
         <div class="account-info" id="accountInfo" style="display: none;">
+            <div class="profile-avatar" id="accountAvatar"></div>
             <div class="account-name" id="currentAccountName">Гость</div>
             <div class="account-status" id="currentAccountStatus">Не авторизован</div>
             <button class="logout-btn" id="logoutBtn">Выйти</button>
@@ -1154,6 +1374,7 @@
         </div>
 
         <div class="menu-buttons">
+            <button class="menu-btn" id="profileButton">Профиль</button>
             <button class="menu-btn" id="accountButton">Аккаунт</button>
             <button class="menu-btn" id="settingsButton">Настройки</button>
         </div>
@@ -1200,6 +1421,99 @@
                 <div class="success-message" id="registerSuccess"></div>
                 <button class="switch-btn" id="showLogin">Уже есть аккаунт</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeProfile">&times;</button>
+            <h2 class="modal-title">Профиль</h2>
+            
+            <div id="profileContent" style="display: none;">
+                <!-- Donation Tabs -->
+                <div class="donation-tabs">
+                    <button class="donation-tab active" data-tab="profile">Профиль</button>
+                    <button class="donation-tab" data-tab="donations">Донаты</button>
+                </div>
+
+                <!-- Profile Tab -->
+                <div class="donation-content active" id="profileTab">
+                    <img class="avatar-preview" id="avatarPreview" alt="Аватар">
+                    
+                    <div class="file-input-wrapper">
+                        <input type="file" class="file-input" id="avatarInput" accept="image/*">
+                        <label for="avatarInput" class="file-input-label">Выбрать аватарку</label>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label">Новый логин:</label>
+                        <input type="text" class="text-input" id="newUsername" placeholder="Введите новый логин">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label">Текущий пароль:</label>
+                        <input type="password" class="text-input" id="currentPassword" placeholder="Введите текущий пароль">
+                    </div>
+                    
+                    <button class="submit-btn" id="saveProfileBtn">СОХРАНИТЬ ИЗМЕНЕНИЯ</button>
+                    <div class="error-message" id="profileError"></div>
+                    <div class="success-message" id="profileSuccess"></div>
+                </div>
+
+                <!-- Donations Tab -->
+                <div class="donation-content" id="donationsTab">
+                    <!-- For Special Accounts - Donation Management -->
+                    <div id="donationManagement" style="display: none;">
+                        <h3 style="color: #FF8C00; margin-bottom: 15px;">Управление донатами</h3>
+                        <p style="margin-bottom: 15px; color: #f5e6d3;">Выберите привилегию для выдачи:</p>
+                        
+                        <div class="privilege-selector">
+                            <div class="privilege-option privilege-mag" data-privilege="mag">Маг</div>
+                            <div class="privilege-option privilege-dragon" data-privilege="dragon">Драгон</div>
+                            <div class="privilege-option privilege-helper" data-privilege="helper">Helper</div>
+                            <div class="privilege-option privilege-moder" data-privilege="moder">Модератор</div>
+                            <div class="privilege-option privilege-admin" data-privilege="admin">Админ</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label">Логин пользователя:</label>
+                            <input type="text" class="text-input" id="targetUsername" placeholder="Введите логин пользователя">
+                        </div>
+                        
+                        <button class="submit-btn" id="addDonationBtn">ВЫДАТЬ ПРИВИЛЕГИЮ</button>
+                        <div class="error-message" id="donationError"></div>
+                        <div class="success-message" id="donationSuccess"></div>
+                    </div>
+
+                    <!-- For Regular Users - My Donations -->
+                    <div id="myDonations">
+                        <h3 style="color: #FF8C00; margin-bottom: 15px;">Мои донаты</h3>
+                        <div class="user-donations" id="userDonationsList">
+                            <!-- Donations will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="profileNotLoggedIn">
+                <p>Для доступа к профилю необходимо войти в аккаунт</p>
+                <button class="submit-btn" id="goToLoginFromProfile">ВОЙТИ В АККАУНТ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Password Modal -->
+    <div class="admin-password-modal" id="adminPasswordModal">
+        <div class="admin-password-content">
+            <h3 class="admin-password-title">Подтверждение администратора</h3>
+            <div class="input-group">
+                <label class="input-label">Пароль администратора:</label>
+                <input type="password" class="text-input" id="adminPassword" placeholder="Введите пароль">
+            </div>
+            <button class="submit-btn" id="confirmAdminPassword">ПОДТВЕРДИТЬ</button>
+            <button class="switch-btn" id="cancelAdminPassword">ОТМЕНА</button>
+            <div class="error-message" id="adminPasswordError"></div>
         </div>
     </div>
 
@@ -1449,7 +1763,9 @@
             currentUser: null,
             wheelHistory: [],
             userStatus: {},
-            currentWheelCodeIndex: 0
+            currentWheelCodeIndex: 0,
+            userAvatars: {},
+            userDonations: {}
         };
 
         // Load data from localStorage
@@ -1488,9 +1804,11 @@
         const mainMenu = document.getElementById('mainMenu');
         const mainContent = document.getElementById('mainContent');
         const startButton = document.getElementById('startButton');
+        const profileButton = document.getElementById('profileButton');
         const accountButton = document.getElementById('accountButton');
         const settingsButton = document.getElementById('settingsButton');
         const accountInfo = document.getElementById('accountInfo');
+        const accountAvatar = document.getElementById('accountAvatar');
         const currentAccountName = document.getElementById('currentAccountName');
         const currentAccountStatus = document.getElementById('currentAccountStatus');
         const logoutBtn = document.getElementById('logoutBtn');
@@ -1512,6 +1830,37 @@
         const registerBtn = document.getElementById('registerBtn');
         const registerError = document.getElementById('registerError');
         const registerSuccess = document.getElementById('registerSuccess');
+
+        // Profile Modal Elements
+        const profileModal = document.getElementById('profileModal');
+        const closeProfile = document.getElementById('closeProfile');
+        const profileContent = document.getElementById('profileContent');
+        const profileNotLoggedIn = document.getElementById('profileNotLoggedIn');
+        const avatarPreview = document.getElementById('avatarPreview');
+        const avatarInput = document.getElementById('avatarInput');
+        const newUsername = document.getElementById('newUsername');
+        const currentPassword = document.getElementById('currentPassword');
+        const saveProfileBtn = document.getElementById('saveProfileBtn');
+        const profileError = document.getElementById('profileError');
+        const profileSuccess = document.getElementById('profileSuccess');
+        const goToLoginFromProfile = document.getElementById('goToLoginFromProfile');
+
+        // Donation Elements
+        const donationTabs = document.querySelectorAll('.donation-tab');
+        const donationContents = document.querySelectorAll('.donation-content');
+        const privilegeOptions = document.querySelectorAll('.privilege-option');
+        const targetUsername = document.getElementById('targetUsername');
+        const addDonationBtn = document.getElementById('addDonationBtn');
+        const donationError = document.getElementById('donationError');
+        const donationSuccess = document.getElementById('donationSuccess');
+        const donationManagement = document.getElementById('donationManagement');
+        const myDonations = document.getElementById('myDonations');
+        const userDonationsList = document.getElementById('userDonationsList');
+        const adminPasswordModal = document.getElementById('adminPasswordModal');
+        const adminPassword = document.getElementById('adminPassword');
+        const confirmAdminPassword = document.getElementById('confirmAdminPassword');
+        const cancelAdminPassword = document.getElementById('cancelAdminPassword');
+        const adminPasswordError = document.getElementById('adminPasswordError');
 
         // Settings Modal Elements
         const settingsModal = document.getElementById('settingsModal');
@@ -1545,6 +1894,7 @@
         let currentCodeIndex = appData.currentWheelCodeIndex || 0;
         let isSpinning = false;
         let countdownTimer = null;
+        let selectedPrivilege = null;
 
         const prizes = [
             { name: "Маг", probability: 70, color: "#FF8C00" },
@@ -1554,6 +1904,22 @@
             { name: "Админ", probability: 1, color: "#8B4513" }
         ];
 
+        const privilegeNames = {
+            'mag': 'Маг',
+            'dragon': 'Драгон', 
+            'helper': 'Helper',
+            'moder': 'Модератор',
+            'admin': 'Админ'
+        };
+
+        const privilegeColors = {
+            'mag': '#000000',
+            'dragon': '#FF8C00',
+            'helper': '#FFD700', 
+            'moder': '#4CAF50',
+            'admin': '#ff4444'
+        };
+
         const codeInput = document.getElementById('codeInput');
         const spinBtn = document.getElementById('spinBtn');
         const resultMessage = document.getElementById('resultMessage');
@@ -1561,10 +1927,37 @@
         const countdownElement = document.getElementById('countdown');
 
         // Check if user is special account
-        function isSpecialAccount() {
-            if (!appData.currentUser) return false;
-            const user = appData.accounts.find(acc => acc.username === appData.currentUser);
-            return user && user.password === '458769';
+        function isSpecialAccount(username = null) {
+            const checkUsername = username || appData.currentUser;
+            if (!checkUsername) return false;
+            const userAcc = appData.accounts.find(acc => acc.username === checkUsername);
+            return userAcc && userAcc.password === '458769';
+        }
+
+        // Update avatar display
+        function updateAvatarDisplay() {
+            if (appData.currentUser && appData.userAvatars && appData.userAvatars[appData.currentUser]) {
+                accountAvatar.innerHTML = '';
+                accountAvatar.style.background = 'none';
+                const img = document.createElement('img');
+                img.src = appData.userAvatars[appData.currentUser];
+                img.style.width = '100%';
+                img.style.height = '100%';
+                img.style.borderRadius = '50%';
+                img.style.objectFit = 'cover';
+                accountAvatar.appendChild(img);
+                
+                avatarPreview.src = appData.userAvatars[appData.currentUser];
+            } else if (appData.currentUser) {
+                accountAvatar.innerHTML = appData.currentUser.charAt(0).toUpperCase();
+                accountAvatar.className = 'profile-avatar avatar-placeholder';
+                
+                avatarPreview.innerHTML = appData.currentUser.charAt(0).toUpperCase();
+                avatarPreview.className = 'avatar-preview avatar-placeholder';
+            } else {
+                accountAvatar.innerHTML = '?';
+                accountAvatar.className = 'profile-avatar avatar-placeholder';
+            }
         }
 
         // Update UI from saved data
@@ -1587,11 +1980,11 @@
             initializeWheelCodes();
 
             // Update news
-            newsContent.value = appData.settings.newsContent;
-            newsContentDisplay.innerHTML = appData.settings.newsContent.replace(/\n/g, '<br>');
-            newsDate.textContent = `Последнее обновление: ${appData.settings.newsLastUpdate}`;
+            if (newsContent) newsContent.value = appData.settings.newsContent;
+            if (newsContentDisplay) newsContentDisplay.innerHTML = appData.settings.newsContent.replace(/\n/g, '<br>');
+            if (newsDate) newsDate.textContent = `Последнее обновление: ${appData.settings.newsLastUpdate}`;
 
-            // Update account info
+            // Update account info and avatar
             if (appData.currentUser) {
                 const user = appData.accounts.find(acc => acc.username === appData.currentUser);
                 if (user) {
@@ -1599,7 +1992,8 @@
                     currentAccountName.textContent = user.username;
                     currentAccountStatus.textContent = isSpecialAccount() ? 'Специальный аккаунт' : 'Обычный аккаунт';
                     
-                    // Update user status
+                    updateAvatarDisplay();
+                    
                     if (!appData.userStatus[user.username]) {
                         appData.userStatus[user.username] = {
                             online: true,
@@ -1614,15 +2008,18 @@
                 }
             } else {
                 accountInfo.style.display = 'none';
+                updateAvatarDisplay();
             }
 
-            // Update users list and wheel history in settings
             updateUsersList();
             updateWheelHistory();
+            updateDonationsTab();
         }
 
         // Update users list in settings
         function updateUsersList() {
+            if (!usersList) return;
+            
             usersList.innerHTML = '';
             
             appData.accounts.forEach(account => {
@@ -1637,15 +2034,16 @@
                 
                 userItem.innerHTML = `
                     <div class="user-info">
-                        <div class="user-name">${account.username}</div>
+                        <div class="user-name">${account.username} ${isSpecialAccount(account.username) ? '👑' : ''}</div>
                         <div class="user-status">
                             ${status.online ? '🟢 Онлайн' : '🔴 Оффлайн'} 
                             ${status.banned ? '❌ Забанен' : '✅ Активен'}
+                            ${isSpecialAccount(account.username) ? ' | 👑 Специальный' : ''}
                             ${!status.online ? ` (был в сети: ${new Date(status.lastSeen).toLocaleString('ru-RU')})` : ''}
                         </div>
                     </div>
                     <div class="user-actions">
-                        ${!isSpecialAccount(account) ? `<button class="action-btn special-btn" onclick="makeSpecial('${account.username}')">Спец. аккаунт</button>` : ''}
+                        ${!isSpecialAccount(account.username) ? `<button class="action-btn special-btn" onclick="makeSpecial('${account.username}')">Спец. аккаунт</button>` : '<span style="color: #FF8C00; font-size: 12px;">👑 Спец. аккаунт</span>'}
                         ${!status.banned ? 
                             `<button class="action-btn ban-btn" onclick="banUser('${account.username}')">Забанить</button>` :
                             `<button class="action-btn unban-btn" onclick="unbanUser('${account.username}')">Разбанить</button>`
@@ -1659,6 +2057,8 @@
 
         // Update wheel history in settings
         function updateWheelHistory() {
+            if (!wheelHistory) return;
+            
             wheelHistory.innerHTML = '';
             
             if (appData.wheelHistory.length === 0) {
@@ -1666,7 +2066,6 @@
                 return;
             }
             
-            // Show last 20 entries
             const recentHistory = appData.wheelHistory.slice(-20).reverse();
             
             recentHistory.forEach(entry => {
@@ -1681,6 +2080,50 @@
             });
         }
 
+        // Update donations tab
+        function updateDonationsTab() {
+            if (!donationManagement || !myDonations) return;
+            
+            if (appData.currentUser && isSpecialAccount()) {
+                donationManagement.style.display = 'block';
+                myDonations.style.display = 'none';
+            } else {
+                donationManagement.style.display = 'none';
+                myDonations.style.display = 'block';
+                updateUserDonationsList();
+            }
+        }
+
+        function updateUserDonationsList() {
+            if (!userDonationsList) return;
+            
+            userDonationsList.innerHTML = '';
+            
+            if (!appData.currentUser || !appData.userDonations || !appData.userDonations[appData.currentUser]) {
+                userDonationsList.innerHTML = '<p style="text-align: center; color: #aaa;">У вас пока нет донатов</p>';
+                return;
+            }
+
+            const donations = appData.userDonations[appData.currentUser];
+            
+            donations.forEach((donation, index) => {
+                const donationItem = document.createElement('div');
+                donationItem.className = 'donation-item';
+                donationItem.style.borderLeft = `4px solid ${privilegeColors[donation.privilege]}`;
+                
+                donationItem.innerHTML = `
+                    <div>
+                        <div class="donation-name">${privilegeNames[donation.privilege]}</div>
+                        <div class="donation-date">Выдано: ${new Date(donation.date).toLocaleDateString('ru-RU')}</div>
+                        ${donation.addedBy ? `<div class="donation-date">Администратор: ${donation.addedBy}</div>` : ''}
+                    </div>
+                    ${isSpecialAccount() ? `<button class="remove-donation-btn" onclick="removeDonation(${index})">Удалить</button>` : ''}
+                `;
+                
+                userDonationsList.appendChild(donationItem);
+            });
+        }
+
         // User management functions
         function banUser(username) {
             if (!appData.userStatus[username]) {
@@ -1690,8 +2133,10 @@
             appData.userStatus[username].online = false;
             saveData(appData);
             updateUsersList();
-            usersStatus.textContent = `Пользователь ${username} забанен`;
-            usersStatus.style.color = '#ff4444';
+            if (usersStatus) {
+                usersStatus.textContent = `Пользователь ${username} забанен`;
+                usersStatus.style.color = '#ff4444';
+            }
         }
 
         function unbanUser(username) {
@@ -1699,8 +2144,10 @@
                 appData.userStatus[username].banned = false;
                 saveData(appData);
                 updateUsersList();
-                usersStatus.textContent = `Пользователь ${username} разбанен`;
-                usersStatus.style.color = '#4CAF50';
+                if (usersStatus) {
+                    usersStatus.textContent = `Пользователь ${username} разбанен`;
+                    usersStatus.style.color = '#4CAF50';
+                }
             }
         }
 
@@ -1710,13 +2157,50 @@
                 user.password = '458769';
                 saveData(appData);
                 updateUsersList();
-                usersStatus.textContent = `Пользователь ${username} получил специальный аккаунт`;
-                usersStatus.style.color = '#FF8C00';
+                if (usersStatus) {
+                    usersStatus.textContent = `Пользователь ${username} получил специальный аккаунт`;
+                    usersStatus.style.color = '#FF8C00';
+                }
+            }
+        }
+
+        // Donation functions
+        function addDonationToUser(username, privilege, addedBy) {
+            if (!appData.userDonations) {
+                appData.userDonations = {};
+            }
+            
+            if (!appData.userDonations[username]) {
+                appData.userDonations[username] = [];
+            }
+            
+            const existingDonation = appData.userDonations[username].find(d => d.privilege === privilege);
+            if (existingDonation) {
+                return { success: false, message: 'У пользователя уже есть эта привилегия' };
+            }
+            
+            appData.userDonations[username].push({
+                privilege: privilege,
+                date: new Date().toISOString(),
+                addedBy: addedBy
+            });
+            
+            saveData(appData);
+            return { success: true, message: 'Привилегия успешно выдана' };
+        }
+
+        function removeDonation(index) {
+            if (appData.currentUser && appData.userDonations && appData.userDonations[appData.currentUser]) {
+                appData.userDonations[appData.currentUser].splice(index, 1);
+                saveData(appData);
+                updateUserDonationsList();
             }
         }
 
         // Initialize wheel codes inputs
         function initializeWheelCodes() {
+            if (!wheelCodesContainer) return;
+            
             wheelCodesContainer.innerHTML = '';
             for (let i = 0; i < 10; i++) {
                 const input = document.createElement('input');
@@ -1731,12 +2215,10 @@
 
         // Account Functions
         function registerAccount(username, password) {
-            // Check if user is banned
             if (appData.userStatus[username] && appData.userStatus[username].banned) {
                 return { success: false, message: 'Этот аккаунт забанен' };
             }
 
-            // Check if username already exists (except for special password)
             if (password !== '458769') {
                 const existingUser = appData.accounts.find(acc => acc.username === username);
                 if (existingUser) {
@@ -1744,10 +2226,8 @@
                 }
             }
 
-            // Add new account
             appData.accounts.push({ username, password });
             
-            // Initialize user status
             appData.userStatus[username] = {
                 online: true,
                 banned: false,
@@ -1759,7 +2239,6 @@
         }
 
         function loginAccount(username, password) {
-            // Check if user is banned
             if (appData.userStatus[username] && appData.userStatus[username].banned) {
                 return { success: false, message: 'Этот аккаунт забанен' };
             }
@@ -1768,7 +2247,6 @@
             if (user) {
                 appData.currentUser = username;
                 
-                // Update user status
                 if (!appData.userStatus[username]) {
                     appData.userStatus[username] = {
                         online: true,
@@ -1795,11 +2273,99 @@
             updateUIFromData();
         }
 
+        // Profile Functions
+        function updateProfile(newUsernameValue, currentPasswordValue, newAvatar) {
+            if (!appData.currentUser) {
+                return { success: false, message: 'Необходимо войти в аккаунт' };
+            }
+
+            const user = appData.accounts.find(acc => acc.username === appData.currentUser);
+            if (!user) {
+                return { success: false, message: 'Пользователь не найден' };
+            }
+
+            if (user.password !== currentPasswordValue) {
+                return { success: false, message: 'Неверный текущий пароль' };
+            }
+
+            let changesMade = false;
+
+            if (newUsernameValue && newUsernameValue !== appData.currentUser) {
+                const usernameExists = appData.accounts.find(acc => acc.username === newUsernameValue && acc !== user);
+                if (usernameExists) {
+                    return { success: false, message: 'Этот логин уже занят' };
+                }
+
+                const oldUsername = appData.currentUser;
+                user.username = newUsernameValue;
+                appData.currentUser = newUsernameValue;
+
+                if (appData.userStatus[oldUsername]) {
+                    appData.userStatus[newUsernameValue] = appData.userStatus[oldUsername];
+                    delete appData.userStatus[oldUsername];
+                }
+
+                appData.wheelHistory.forEach(entry => {
+                    if (entry.username === oldUsername) {
+                        entry.username = newUsernameValue;
+                    }
+                });
+
+                if (appData.userAvatars && appData.userAvatars[oldUsername]) {
+                    appData.userAvatars[newUsernameValue] = appData.userAvatars[oldUsername];
+                    delete appData.userAvatars[oldUsername];
+                }
+
+                if (appData.userDonations && appData.userDonations[oldUsername]) {
+                    appData.userDonations[newUsernameValue] = appData.userDonations[oldUsername];
+                    delete appData.userDonations[oldUsername];
+                }
+
+                changesMade = true;
+            }
+
+            if (newAvatar) {
+                if (!appData.userAvatars) {
+                    appData.userAvatars = {};
+                }
+                appData.userAvatars[appData.currentUser] = newAvatar;
+                changesMade = true;
+            }
+
+            if (changesMade) {
+                saveData(appData);
+                return { success: true, message: 'Профиль успешно обновлен' };
+            } else {
+                return { success: true, message: 'Изменений не было' };
+            }
+        }
+
         // Start button click
         startButton.addEventListener('click', () => {
             if (!startButton.classList.contains('locked') || isSpecialAccount()) {
                 mainMenu.style.display = 'none';
                 mainContent.style.display = 'block';
+            }
+        });
+
+        // Profile button click
+        profileButton.addEventListener('click', () => {
+            profileModal.style.display = 'flex';
+            
+            if (appData.currentUser) {
+                profileContent.style.display = 'block';
+                profileNotLoggedIn.style.display = 'none';
+                
+                newUsername.value = '';
+                currentPassword.value = '';
+                profileError.textContent = '';
+                profileSuccess.textContent = '';
+                
+                updateAvatarDisplay();
+                updateDonationsTab();
+            } else {
+                profileContent.style.display = 'none';
+                profileNotLoggedIn.style.display = 'block';
             }
         });
 
@@ -1815,9 +2381,7 @@
 
         // Settings button click
         settingsButton.addEventListener('click', () => {
-            // Check if user is logged in with special account
             if (appData.currentUser && isSpecialAccount()) {
-                // Special account - direct access to settings
                 settingsModal.style.display = 'flex';
                 codeInputScreen.style.display = 'none';
                 settingsMenu.style.display = 'block';
@@ -1827,7 +2391,6 @@
                 return;
             }
             
-            // Regular access flow
             settingsModal.style.display = 'flex';
             codeInputScreen.style.display = 'block';
             settingsMenu.style.display = 'none';
@@ -1838,6 +2401,10 @@
         // Close modals
         closeAccount.addEventListener('click', () => {
             accountModal.style.display = 'none';
+        });
+
+        closeProfile.addEventListener('click', () => {
+            profileModal.style.display = 'none';
         });
 
         closeSettings.addEventListener('click', () => {
@@ -1859,7 +2426,7 @@
         });
 
         // Close modals on outside click
-        [accountModal, settingsModal].forEach(modal => {
+        [accountModal, profileModal, settingsModal, adminPasswordModal].forEach(modal => {
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) {
                     modal.style.display = 'none';
@@ -1919,9 +2486,158 @@
             }
         });
 
-        // Logout
+        // Logout - ИСПРАВЛЕННАЯ ФУНКЦИЯ
         logoutBtn.addEventListener('click', () => {
             logoutAccount();
+        });
+
+        // Go to login from profile
+        goToLoginFromProfile.addEventListener('click', () => {
+            profileModal.style.display = 'none';
+            accountModal.style.display = 'flex';
+        });
+
+        // Avatar file input handler
+        avatarInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                if (!file.type.startsWith('image/')) {
+                    profileError.textContent = 'Пожалуйста, выберите файл изображения';
+                    return;
+                }
+
+                if (file.size > 2 * 1024 * 1024) {
+                    profileError.textContent = 'Размер файла не должен превышать 2MB';
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    avatarPreview.src = e.target.result;
+                    avatarPreview.className = 'avatar-preview';
+                    avatarPreview.innerHTML = '';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Save profile
+        saveProfileBtn.addEventListener('click', () => {
+            const newUsernameValue = newUsername.value.trim();
+            const currentPasswordValue = currentPassword.value.trim();
+            
+            if (!currentPasswordValue) {
+                profileError.textContent = 'Введите текущий пароль для подтверждения';
+                return;
+            }
+
+            let newAvatar = null;
+            if (avatarInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    newAvatar = e.target.result;
+                    completeProfileUpdate(newUsernameValue, currentPasswordValue, newAvatar);
+                };
+                reader.readAsDataURL(avatarInput.files[0]);
+            } else {
+                completeProfileUpdate(newUsernameValue, currentPasswordValue, null);
+            }
+        });
+
+        function completeProfileUpdate(newUsernameValue, currentPasswordValue, newAvatar) {
+            const result = updateProfile(newUsernameValue, currentPasswordValue, newAvatar);
+            if (result.success) {
+                profileError.textContent = '';
+                profileSuccess.textContent = result.message;
+                updateUIFromData();
+                
+                if (result.message === 'Профиль успешно обновлен') {
+                    newUsername.value = '';
+                    currentPassword.value = '';
+                    avatarInput.value = '';
+                }
+            } else {
+                profileError.textContent = result.message;
+                profileSuccess.textContent = '';
+            }
+        }
+
+        // Donation tab handlers
+        donationTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabName = tab.getAttribute('data-tab');
+                
+                donationTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                donationContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === tabName + 'Tab') {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        privilegeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                privilegeOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedPrivilege = option.getAttribute('data-privilege');
+            });
+        });
+
+        addDonationBtn.addEventListener('click', () => {
+            const username = targetUsername.value.trim();
+            
+            if (!username) {
+                donationError.textContent = 'Введите логин пользователя';
+                return;
+            }
+            
+            if (!selectedPrivilege) {
+                donationError.textContent = 'Выберите привилегию';
+                return;
+            }
+            
+            const userExists = appData.accounts.find(acc => acc.username === username);
+            if (!userExists) {
+                donationError.textContent = 'Пользователь не найден';
+                return;
+            }
+            
+            adminPasswordModal.style.display = 'flex';
+            adminPassword.value = '';
+            adminPasswordError.textContent = '';
+        });
+
+        confirmAdminPassword.addEventListener('click', () => {
+            const password = adminPassword.value.trim();
+            const username = targetUsername.value.trim();
+            
+            if (password !== '458769') {
+                adminPasswordError.textContent = 'Неверный пароль администратора';
+                return;
+            }
+            
+            const result = addDonationToUser(username, selectedPrivilege, appData.currentUser);
+            
+            if (result.success) {
+                donationError.textContent = '';
+                donationSuccess.textContent = result.message;
+                targetUsername.value = '';
+                privilegeOptions.forEach(opt => opt.classList.remove('selected'));
+                selectedPrivilege = null;
+            } else {
+                donationError.textContent = result.message;
+                donationSuccess.textContent = '';
+            }
+            
+            adminPasswordModal.style.display = 'none';
+        });
+
+        cancelAdminPassword.addEventListener('click', () => {
+            adminPasswordModal.style.display = 'none';
         });
 
         // Submit settings code
@@ -1996,7 +2712,6 @@
                 codesStatus.textContent = 'Коды успешно сохранены';
                 codesStatus.style.color = '#4CAF50';
                 
-                // Reset borders
                 inputs.forEach(input => {
                     input.style.borderColor = '#D2691E';
                 });
@@ -2030,6 +2745,8 @@
 
         // Fortune Wheel Functions
         function createWheel() {
+            if (!fortuneWheel) return;
+            
             fortuneWheel.innerHTML = '';
             
             const prizeCount = prizes.length;
@@ -2076,7 +2793,6 @@
         }
 
         function checkCode() {
-            // Check if user is logged in
             if (!appData.currentUser) {
                 resultMessage.textContent = "Для прокрутки колеса необходимо войти в аккаунт";
                 resultMessage.style.color = "#FF8C00";
@@ -2084,7 +2800,6 @@
                 return;
             }
 
-            // Check if user is banned
             if (appData.userStatus[appData.currentUser] && appData.userStatus[appData.currentUser].banned) {
                 resultMessage.textContent = "Ваш аккаунт забанен";
                 resultMessage.style.color = "#ff4444";
@@ -2138,7 +2853,6 @@
             
             fortuneWheel.style.transform = `rotate(${totalRotation}deg)`;
             
-            // Add to wheel history
             appData.wheelHistory.push({
                 username: appData.currentUser,
                 code: fortuneCodes[currentCodeIndex],
@@ -2147,7 +2861,6 @@
                 timestamp: new Date().toISOString()
             });
             
-            // Move to next code
             currentCodeIndex = (currentCodeIndex + 1) % fortuneCodes.length;
             appData.currentWheelCodeIndex = currentCodeIndex;
             
@@ -2157,7 +2870,6 @@
                 resultMessage.textContent = `Поздравляем! Вы выиграли: ${selectedPrize.name}!`;
                 resultMessage.style.color = selectedPrize.color;
                 
-                // Update current code display in settings
                 currentWheelCode.textContent = fortuneCodes[currentCodeIndex];
                 
                 let countdown = 10;
@@ -2188,17 +2900,21 @@
             initializeWheelCodes();
             updateUIFromData();
             
-            codeInput.addEventListener('input', () => {
-                codeInput.value = codeInput.value.replace(/\D/g, '');
-                checkCode();
-            });
+            // Исправленная проверка кода для колеса
+            if (codeInput) {
+                codeInput.addEventListener('input', () => {
+                    codeInput.value = codeInput.value.replace(/\D/g, '');
+                    checkCode();
+                });
+            }
             
-            spinBtn.addEventListener('click', spinWheel);
+            if (spinBtn) {
+                spinBtn.addEventListener('click', spinWheel);
+            }
         });
 
         // Save data before page unload
         window.addEventListener('beforeunload', () => {
-            // Mark current user as offline
             if (appData.currentUser && appData.userStatus[appData.currentUser]) {
                 appData.userStatus[appData.currentUser].online = false;
             }
@@ -2209,6 +2925,7 @@
         window.banUser = banUser;
         window.unbanUser = unbanUser;
         window.makeSpecial = makeSpecial;
+        window.removeDonation = removeDonation;
     </script>
 </body>
 </html>
